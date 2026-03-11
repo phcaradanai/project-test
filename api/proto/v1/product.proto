@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package product.v1;
+
+option go_package = "project-test/gen/go/api/proto/v1;productv1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+
+service ProductService {
+  // Create a new product.
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse) {
+    option (google.api.http) = {
+      post: "/product"
+      body: "*"
+    };
+  }
+
+  // Patch an existing product.
+  rpc PatchProduct(PatchProductRequest) returns (PatchProductResponse) {
+    option (google.api.http) = {
+      patch: "/product/{id}"
+      body: "*"
+    };
+  }
+}
+
+// Data struct in response
+message ProductData {
+  string data1 = 1;
+  string data2 = 2;
+}
+
+message CreateProductRequest {
+  string name = 1;
+  optional string description = 2;
+  optional double sale_price = 3;
+  double price = 4;
+}
+
+message CreateProductResponse {
+  bool successful = 1;
+  string error_code = 2;
+  ProductData data = 3;
+}
+
+message PatchProductRequest {
+  string id = 1;
+  optional string name = 2;
+  optional string description = 3;
+  optional double sale_price = 4;
+  optional double price = 5;
+
+  // FieldMask to support partial updates
+  google.protobuf.FieldMask update_mask = 6;
+}
+
+message PatchProductResponse {
+  bool successful = 1;
+  string error_code = 2;
+}
